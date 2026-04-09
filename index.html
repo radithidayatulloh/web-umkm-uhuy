@@ -1,193 +1,1873 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Gorengan Radit - Kriuk & Nikmat Abis!</title>
-    <!-- Google Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- CSS utama -->
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gorengan Enak | UMKM Kriuk Sedap</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fef8e7;
+      color: #2c2418;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1e5cf;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d98e2b;
+      border-radius: 10px;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navbar */
+    .navbar {
+      background: rgba(255, 248, 235, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      border-bottom: 1px solid #ffdfb3;
+    }
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c45c1a, #f3a33d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo i {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #e07c2c;
+      margin-right: 6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #3e2c1c;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #e07c2c;
+    }
+    .btn-order-nav {
+      background: #e07c2c;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 40px;
+      box-shadow: 0 4px 8px rgba(224,124,44,0.2);
+    }
+    .btn-order-nav:hover {
+      background: #c25e1a;
+      transform: scale(0.97);
+    }
+
+    /* hero section */
+    .hero {
+      padding: 70px 0 50px;
+      background: linear-gradient(130deg, #fff3e0 0%, #ffe3c2 100%);
+      border-radius: 0 0 48px 48px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-text {
+      flex: 1.2;
+    }
+    .hero-text h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #2c1c0c;
+    }
+    .hero-text .highlight {
+      color: #e07c2c;
+      border-bottom: 3px solid #ffbe76;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #5c431f;
+      margin-bottom: 30px;
+      max-width: 90%;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #e07c2c;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 16px rgba(224,124,44,0.3);
+    }
+    .btn-primary:hover {
+      background: #c25e1a;
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e07c2c;
+      padding: 10px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #e07c2c;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #e07c2c20;
+    }
+    .hero-image {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      filter: drop-shadow(20px 20px 30px rgba(0,0,0,0.1));
+      border-radius: 60px;
+    }
+
+    /* menu section */
+    .section {
+      padding: 80px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      color: #6b4c2a;
+      font-size: 1.1rem;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 24px 36px rgba(224,124,44,0.15);
+    }
+    .card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+    }
+    .badge-populer {
+      background: #e07c2c;
+      color: white;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .card-info {
+      padding: 20px;
+    }
+    .card-info h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #e07c2c;
+      margin: 12px 0;
+    }
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #8b6946;
+    }
+    .order-btn-card {
+      background: #fcedd3;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: #c25e1a;
+      transition: 0.2s;
+    }
+    .order-btn-card:hover {
+      background: #e07c2c;
+      color: white;
+    }
+
+    /* keunggulan */
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .feature-item {
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .feature-item i {
+      font-size: 3rem;
+      color: #e07c2c;
+      margin-bottom: 16px;
+    }
+
+    /* testimonial */
+    .testi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .testi-card {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      max-width: 340px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+    }
+    .rating {
+      color: #ffb347;
+      margin-bottom: 16px;
+    }
+    .testi-text {
+      font-style: italic;
+      margin: 16px 0;
+      color: #3a2a1a;
+    }
+
+    /* order section */
+    .order-section {
+      background: linear-gradient(120deg, #2c1c0c, #4a2e14);
+      border-radius: 48px;
+      color: white;
+      padding: 50px 40px;
+      margin: 40px 0;
+    }
+    .order-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .order-info h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      padding: 14px 36px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .whatsapp-btn:hover {
+      background: #128C7E;
+      transform: scale(1.02);
+    }
+
+    /* footer */
+    .footer {
+      background: #221a10;
+      color: #e7dbbc;
+      padding: 50px 0 30px;
+      border-radius: 40px 40px 0 0;
+      margin-top: 40px;
+    }
+    .footer a {
+      color: #f5bc70;
+      text-decoration: none;
+    }
+
+    /* floating wa */
+    .float-wa {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      z-index: 99;
+    }
+    .float-wa:hover {
+      transform: scale(1.1);
+      background: #128C7E;
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .nav-wrapper {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .order-section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- HEADER & NAVIGASI -->
-    <header class="header">
-        <div class="container header-container">
-            <div class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-fire"></i>
-                </div>
-                <h1>Gorengan<span>Radit</span></h1>
-            </div>
-            <nav class="navbar">
-                <ul class="nav-menu">
-                    <li><a href="#home" class="nav-link active">Beranda</a></li>
-                    <li><a href="#menu" class="nav-link">Menu Spesial</a></li>
-                    <li><a href="#about" class="nav-link">Cerita Kami</a></li>
-                    <li><a href="#contact" class="nav-link">Hubungi</a></li>
-                </ul>
-                <div class="cart-icon" id="cartIcon">
-                    <i class="fas fa-bag-shopping"></i>
-                    <span class="cart-count" id="cartCount">0</span>
-                </div>
-                <div class="menu-toggle" id="mobileMenu">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </nav>
-        </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-        <div class="hero-bg-pattern"></div>
-        <div class="container hero-container">
-            <div class="hero-text">
-                <div class="badge-wrapper">
-                    <span class="badge"><i class="fas fa-crown"></i> Kriuk Juara</span>
-                </div>
-                <h2>Gorengan <span class="highlight">Radit</span> <br>Renyahnya <span class="highlight">Maksimal</span></h2>
-                <p>Resep turun temurun dengan minyak berkualitas, adonan super renyah, dan bumbu istimewa. Gorengan homemade yang bikin nagih setiap saat! Siap antar panas-panas.</p>
-                <div class="hero-buttons">
-                    <a href="#menu" class="btn btn-primary">Pesan Sekarang <i class="fas fa-arrow-right"></i></a>
-                    <a href="#about" class="btn btn-outline">Lihat Kisah Radit <i class="fas fa-heart"></i></a>
-                </div>
-                <div class="trust-badge">
-                    <span><i class="fas fa-star"></i> 4.9 (1.2k+ ulasan)</span>
-                    <span><i class="fas fa-motorcycle"></i> Gratis ongkir</span>
-                    <span><i class="fas fa-clock"></i> Fresh setiap hari</span>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="floating-card card-1"><i class="fas fa-drumstick-bite"></i> Tahu Isi</div>
-                <div class="floating-card card-2"><i class="fas fa-pepper-hot"></i> Bakwan</div>
-                <img src="https://placehold.co/600x550/FFF1E0/FF8A4C?text=Radit's+Gorengan+Spesial&font=montserrat" alt="Gorengan Radit Spesial">
-            </div>
-        </div>
-    </section>
-
-    <!-- MENU PRODUK -->
-    <section id="menu" class="menu-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="subtitle">RADIT'S FAVORITE</span>
-                <h2>Menu <span class="gradient-text">Legendaris</span></h2>
-                <p>Pilihan gorengan favorit sejuta umat, dijamin fresh & kriuk!</p>
-            </div>
-            <div class="menu-grid" id="menuGrid"></div>
-        </div>
-    </section>
-
-    <!-- TENTANG RADIT -->
-    <section id="about" class="about">
-        <div class="container about-container">
-            <div class="about-img">
-                <div class="img-wrapper">
-                    <img src="https://placehold.co/550x550/FDEBD0/E67E22?text=Radit+Sang+Koki+Muda&font=poppins" alt="Radit Pembuat Gorengan">
-                </div>
-                <div class="experience-badge">Sejak 2018</div>
-            </div>
-            <div class="about-text">
-                <span class="subtitle">TENTANG KAMI</span>
-                <h3>Kenapa <span class="gradient-text">Gorengan Radit</span> Berbeda?</h3>
-                <h4><i class="fas fa-hand-peace"></i> Kriuk Bukan Kaleng-Kaleng</h4>
-                <p>Radit memulai usaha dari dapur kecil dengan semangat membawa kebahagiaan lewat gorengan. Setiap adonan diracik dengan cinta, menggunakan minyak goreng baru setiap batch, plus rempah asli pilihan. Hasilnya: gorengan yang renyah di luar, lembut di dalam, dan nggak bikin enek.</p>
-                <div class="feature-grid">
-                    <div class="feature-item"><i class="fas fa-seedling"></i> Bahan Alami</div>
-                    <div class="feature-item"><i class="fas fa-oil-can"></i> Minyak Bersih</div>
-                    <div class="feature-item"><i class="fas fa-stopwatch"></i> Masak Pesanan</div>
-                    <div class="feature-item"><i class="fas fa-hand-sparkles"></i> Higienis</div>
-                </div>
-                <div class="signature">
-                    <p>- Radit, Owner & Koki</p>
-                    <i class="fas fa-signature"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- KONTAK -->
-    <section id="contact" class="contact">
-        <div class="container contact-container">
-            <div class="contact-info">
-                <div class="info-card">
-                    <i class="fas fa-store"></i>
-                    <h3>Warung <span>Radit</span></h3>
-                    <p>Senin - Sabtu : 09.00 - 21.00<br>Minggu : 10.00 - 18.00</p>
-                    <ul class="contact-list">
-                        <li><i class="fas fa-phone-alt"></i> +62 877 1234 5678</li>
-                        <li><i class="fab fa-whatsapp"></i> +62 877 1234 5678 (Order WA)</li>
-                        <li><i class="fas fa-map-pin"></i> Jl. Kriuk Raya No. 21, Jakarta Selatan</li>
-                        <li><i class="fas fa-globe"></i> @gorenganradit</li>
-                    </ul>
-                    <div class="social-links">
-                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="contact-form">
-                <div class="form-card">
-                    <h4><i class="fas fa-envelope-open-text"></i> Kirim Pesan ke Radit</h4>
-                    <form id="contactForm">
-                        <div class="input-group">
-                            <i class="fas fa-user"></i>
-                            <input type="text" placeholder="Nama Kamu" required>
-                        </div>
-                        <div class="input-group">
-                            <i class="fas fa-envelope"></i>
-                            <input type="email" placeholder="Email / No. HP" required>
-                        </div>
-                        <div class="input-group">
-                            <i class="fas fa-comment-dots"></i>
-                            <textarea rows="4" placeholder="Pesan / Peminatan menu..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary full-width">Kirim ke Radit <i class="fas fa-paper-plane"></i></button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <i class="fas fa-drumstick-bite"></i> Gorengan Radit
-                    <span>Kriuk Berkualitas</span>
-                </div>
-                <p>&copy; 2025 Gorengan Radit - UMKM Bikin Happy. <i class="fas fa-heart" style="color:#ff6b6b;"></i> Rasa kriuk nomor satu!</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- MODAL KERANJANG -->
-    <div class="cart-overlay" id="cartOverlay">
-        <div class="cart-modal">
-            <div class="cart-header">
-                <h3><i class="fas fa-shopping-bag"></i> Keranjang Belanjaku</h3>
-                <button class="close-cart" id="closeCartBtn">&times;</button>
-            </div>
-            <div class="cart-items" id="cartItems">
-                <div class="empty-cart-state">
-                    <i class="fas fa-cart-shopping"></i>
-                    <p>Keranjang masih kosong,<br>yuk pilih gorengan favorit Radit!</p>
-                </div>
-            </div>
-            <div class="cart-footer">
-                <div class="cart-total">
-                    <span>Total Belanja</span>
-                    <span id="cartTotalPrice">Rp 0</span>
-                </div>
-                <button class="btn btn-primary checkout-btn" id="checkoutBtn">Checkout Sekarang</button>
-                <small class="info-delivery"><i class="fas fa-motorcycle"></i> Gratis ongkir min belanja 25k</small>
-            </div>
-        </div>
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-wrapper">
+    <div class="logo">
+      <i class="fas fa-drumstick-bite"></i> KRIUK.ID
     </div>
+    <ul class="nav-links">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#testimonial">Ulasan</a></li>
+      <li><a href="#order" class="btn-order-nav">Pesan Sekarang</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <script src="js/script.js"></script>
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Gurihnya <span class="highlight">Kriuk</span> <br> Setiap Gigitan</h1>
+      <p>Renyah di luar, lembut di dalam. Gorengan homemade berkualitas, minyak bersih, dan bumbu rempah pilihan. Dari warung ke hati kamu.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" id="heroOrderBtn"><i class="fas fa-shopping-bag"></i> Pesan Menu</button>
+        <button class="btn-outline" id="menuExploreBtn">Lihat Menu</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- ilustrasi gorengan cantik (simbolis) -->
+      <img src="https://placehold.co/500x400/fbe9d2/c25e1a?text=🍤+GORENGAN+ENAK" alt="Gorengan Kriuk" style="border-radius: 48px; background: #fff0e0;">
+    </div>
+  </div>
+</section>
+
+<!-- Menu Unggulan -->
+<section id="menu" class="section">
+  <div class="container">
+    <h2 class="section-title">🍢 Menu Spesial <br> Paling Laris</h2>
+    <p class="section-desc">Setiap gorengan dibuat fresh setiap hari, tanpa pengawet. Dari tahu isi sampai pisang goreng madu.</p>
+    <div class="menu-grid" id="menuContainer">
+      <!-- menu akan di inject via js -->
+    </div>
+  </div>
+</section>
+
+<!-- Keunggulan -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">✨ Kenapa Kami Beda?</h2>
+    <div class="feature-grid">
+      <div class="feature-item"><i class="fas fa-pepper-hot"></i><h3>Bumbu Istimewa</h3><p>Racikan rempah turun temurun</p></div>
+      <div class="feature-item"><i class="fas fa-oil-can"></i><h3>Minyak Bersih</h3><p>Ganti setiap 2 jam & tak diulang</p></div>
+      <div class="feature-item"><i class="fas fa-motorcycle"></i><h3>Antar Cepat</h3><p>Sampai rumah masih kriuk</p></div>
+      <div class="feature-item"><i class="fas fa-hand-holding-heart"></i><h3>Harga UMKM</h3><p>Terjangkau & porsi ramah</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section id="testimonial" class="section">
+  <div class="container">
+    <h2 class="section-title">💬 Kata Pelanggan</h2>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Renyahnya tahan lama, tahu isinya melimpah. Jadi langganan tiap sore!"</p><h4>- Sarah, Jakarta</h4></div>
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Pisang goreng kriuk madu juara! Cocolan sausnya homemade bikin nagih."</p><h4>- Reza, Bandung</h4></div>
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Bersih, cepat, dan murah meriah. Rekomendasi buat ngemil sore."</p><h4>- Mawar, Surabaya</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- Order via WhatsApp -->
+<section id="order">
+  <div class="container order-section">
+    <div class="order-wrapper">
+      <div class="order-info">
+        <h2><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</h2>
+        <p>Klik tombol di samping untuk langsung chat kami. Tersedia promo bundling 5 pcs + es teh gratis!</p>
+      </div>
+      <a href="https://wa.me/6281234567890?text=Halo%20Kriuk.ID%2C%20saya%20mau%20pesan%20gorengan%20enak%20nih!" target="_blank" class="whatsapp-btn" style="color:white; text-decoration:none;"><i class="fab fa-whatsapp"></i> Order via WA</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+      <div><i class="fas fa-drumstick-bite"></i> <strong>Kriuk.ID</strong><br>Gorengan favorit seantero<br>📍 Jl. Kriuk Sedap No. 21, Yogyakarta</div>
+      <div><strong>Jam Operasional</strong><br>Senin - Minggu: 14.00 - 21.00 WIB</div>
+      <div><strong>Hubungi Kami</strong><br><i class="fab fa-whatsapp"></i> +62 812-3456-7890<br><i class="fas fa-instagram"></i> @kriukid_umkm</div>
+    </div>
+    <hr style="margin: 30px 0 20px; border-color:#3e2e1c;">
+    <div style="text-align: center; font-size: 0.8rem;">&copy; 2025 Kriuk.ID - Cita Rasa UMKM Mendunia</div>
+  </div>
+</footer>
+
+<!-- Floating WA -->
+<a href="https://wa.me/6281234567890?text=Halo%20Kriuk.ID%2C%20saya%20mau%20pesan%20gorengan" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Data menu (produk UMKM gorengan terbaik)
+  const menuItems = [
+    {
+      name: "Tahu Isi Super",
+      desc: "Tahu goreng berisi sayuran + ayam suwir, sambal kacang",
+      price: 5000,
+      imgLabel: "🧀 Tahu Isi",
+      popular: true,
+      bgColor: "#ffeedd"
+    },
+    {
+      name: "Pisang Goreng Madu",
+      desc: "Pisang kepok, lapisan kriuk, siraman madu & wijen",
+      price: 7000,
+      imgLabel: "🍌 Pisang Madu",
+      popular: true,
+      bgColor: "#fff3e0"
+    },
+    {
+      name: "Bakwan Sayur Renyah",
+      desc: "Campuran wortel, kol, tauge. Renyah maksimal",
+      price: 4000,
+      imgLabel: "🥕 Bakwan Sayur",
+      popular: false,
+      bgColor: "#faf0e0"
+    },
+    {
+      name: "Combro & Misro",
+      desc: "Combro pedas oncom, misro gula merah lumer",
+      price: 3500,
+      imgLabel: "🍘 Combro Misro",
+      popular: true,
+      bgColor: "#f6e5d2"
+    },
+    {
+      name: "Molen Pisang Coklat",
+      desc: "Pisang + coklat meleleh, tabur keju",
+      price: 8000,
+      imgLabel: "🍫 Molen Coklat",
+      popular: false,
+      bgColor: "#fae9d9"
+    },
+    {
+      name: "Tempe Mendoan",
+      desc: "Tempe tipis tepung gurih, sambal kecap",
+      price: 4000,
+      imgLabel: "🌿 Tempe Mendoan",
+      popular: false,
+      bgColor: "#fff0df"
+    }
+  ];
+
+  function renderMenu() {
+    const container = document.getElementById('menuContainer');
+    if (!container) return;
+    let html = '';
+    menuItems.forEach(item => {
+      const popularBadge = item.popular ? '<div class="badge-populer"><i class="fas fa-fire"></i> BEST SELLER</div>' : '';
+      html += `
+        <div class="menu-card">
+          <div class="card-img" style="background: ${item.bgColor}; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; font-weight: bold; color: #c25e1a;">
+            ${item.imgLabel}
+          </div>
+          <div class="card-info">
+            ${popularBadge}
+            <h3>${item.name}</h3>
+            <p style="color: #7f613f; font-size: 0.85rem; margin: 8px 0;">${item.desc}</p>
+            <div class="price">Rp ${item.price.toLocaleString('id-ID')} <span>/ pcs</span></div>
+            <button class="order-btn-card" data-name="${item.name}" data-price="${item.price}">Pesan Sekarang <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+
+    // tambah event listener ke semua tombol pesan di card
+    document.querySelectorAll('.order-btn-card').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const name = btn.getAttribute('data-name');
+        const price = btn.getAttribute('data-price');
+        const waMessage = `Halo Kak, saya mau pesan *${name}* (Rp ${parseInt(price).toLocaleString('id-ID')}). Apakah ready? 🍟`;
+        window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(waMessage)}`, '_blank');
+      });
+    });
+  }
+
+  // tombol navigasi dan smooth scroll
+  document.getElementById('heroOrderBtn')?.addEventListener('click', () => {
+    document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('menuExploreBtn')?.addEventListener('click', () => {
+    document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  // semua link navbar smooth
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // tombol order dari section order juga akan menggunakan link whatsapp sudah ada
+  renderMenu();
+
+  // animasi tambahan: konfirmasi mini jika klik pesan hero
+  const heroBtn = document.getElementById('heroOrderBtn');
+  if(heroBtn) {
+    heroBtn.addEventListener('click', () => {
+      // opsional: langsung ke order WA dengan promo
+      const promoMsg = "Halo Kak, saya tertarik dengan promo gorengan! Rekomendasikan menu terlaris dong 🍤";
+      window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(promoMsg)}`, '_blank');
+    });
+  }
+
+  // hover effect smooth on cards sudah ada di css
+  console.log("Website UMKM Gorengan Siap Berjualan!");
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gorengan Enak | UMKM Kriuk Sedap</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fef8e7;
+      color: #2c2418;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1e5cf;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d98e2b;
+      border-radius: 10px;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navbar */
+    .navbar {
+      background: rgba(255, 248, 235, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      border-bottom: 1px solid #ffdfb3;
+    }
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c45c1a, #f3a33d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo i {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #e07c2c;
+      margin-right: 6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #3e2c1c;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #e07c2c;
+    }
+    .btn-order-nav {
+      background: #e07c2c;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 40px;
+      box-shadow: 0 4px 8px rgba(224,124,44,0.2);
+    }
+    .btn-order-nav:hover {
+      background: #c25e1a;
+      transform: scale(0.97);
+    }
+
+    /* hero section */
+    .hero {
+      padding: 70px 0 50px;
+      background: linear-gradient(130deg, #fff3e0 0%, #ffe3c2 100%);
+      border-radius: 0 0 48px 48px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-text {
+      flex: 1.2;
+    }
+    .hero-text h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #2c1c0c;
+    }
+    .hero-text .highlight {
+      color: #e07c2c;
+      border-bottom: 3px solid #ffbe76;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #5c431f;
+      margin-bottom: 30px;
+      max-width: 90%;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #e07c2c;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 16px rgba(224,124,44,0.3);
+    }
+    .btn-primary:hover {
+      background: #c25e1a;
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e07c2c;
+      padding: 10px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #e07c2c;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #e07c2c20;
+    }
+    .hero-image {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      filter: drop-shadow(20px 20px 30px rgba(0,0,0,0.1));
+      border-radius: 60px;
+    }
+
+    /* menu section */
+    .section {
+      padding: 80px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      color: #6b4c2a;
+      font-size: 1.1rem;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 24px 36px rgba(224,124,44,0.15);
+    }
+    .card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+    }
+    .badge-populer {
+      background: #e07c2c;
+      color: white;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .card-info {
+      padding: 20px;
+    }
+    .card-info h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #e07c2c;
+      margin: 12px 0;
+    }
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #8b6946;
+    }
+    .order-btn-card {
+      background: #fcedd3;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: #c25e1a;
+      transition: 0.2s;
+    }
+    .order-btn-card:hover {
+      background: #e07c2c;
+      color: white;
+    }
+
+    /* keunggulan */
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .feature-item {
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .feature-item i {
+      font-size: 3rem;
+      color: #e07c2c;
+      margin-bottom: 16px;
+    }
+
+    /* testimonial */
+    .testi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .testi-card {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      max-width: 340px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+    }
+    .rating {
+      color: #ffb347;
+      margin-bottom: 16px;
+    }
+    .testi-text {
+      font-style: italic;
+      margin: 16px 0;
+      color: #3a2a1a;
+    }
+
+    /* order section */
+    .order-section {
+      background: linear-gradient(120deg, #2c1c0c, #4a2e14);
+      border-radius: 48px;
+      color: white;
+      padding: 50px 40px;
+      margin: 40px 0;
+    }
+    .order-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .order-info h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      padding: 14px 36px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .whatsapp-btn:hover {
+      background: #128C7E;
+      transform: scale(1.02);
+    }
+
+    /* footer */
+    .footer {
+      background: #221a10;
+      color: #e7dbbc;
+      padding: 50px 0 30px;
+      border-radius: 40px 40px 0 0;
+      margin-top: 40px;
+    }
+    .footer a {
+      color: #f5bc70;
+      text-decoration: none;
+    }
+
+    /* floating wa */
+    .float-wa {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      z-index: 99;
+    }
+    .float-wa:hover {
+      transform: scale(1.1);
+      background: #128C7E;
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .nav-wrapper {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .order-section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-wrapper">
+    <div class="logo">
+      <i class="fas fa-drumstick-bite"></i> KRIUK.ID
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#testimonial">Ulasan</a></li>
+      <li><a href="#order" class="btn-order-nav">Pesan Sekarang</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Gurihnya <span class="highlight">Kriuk</span> <br> Setiap Gigitan</h1>
+      <p>Renyah di luar, lembut di dalam. Gorengan homemade berkualitas, minyak bersih, dan bumbu rempah pilihan. Dari warung ke hati kamu.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" id="heroOrderBtn"><i class="fas fa-shopping-bag"></i> Pesan Menu</button>
+        <button class="btn-outline" id="menuExploreBtn">Lihat Menu</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- ilustrasi gorengan cantik (simbolis) -->
+      <img src="https://placehold.co/500x400/fbe9d2/c25e1a?text=🍤+GORENGAN+ENAK" alt="Gorengan Kriuk" style="border-radius: 48px; background: #fff0e0;">
+    </div>
+  </div>
+</section>
+
+<!-- Menu Unggulan -->
+<section id="menu" class="section">
+  <div class="container">
+    <h2 class="section-title">🍢 Menu Spesial <br> Paling Laris</h2>
+    <p class="section-desc">Setiap gorengan dibuat fresh setiap hari, tanpa pengawet. Dari tahu isi sampai pisang goreng madu.</p>
+    <div class="menu-grid" id="menuContainer">
+      <!-- menu akan di inject via js -->
+    </div>
+  </div>
+</section>
+
+<!-- Keunggulan -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">✨ Kenapa Kami Beda?</h2>
+    <div class="feature-grid">
+      <div class="feature-item"><i class="fas fa-pepper-hot"></i><h3>Bumbu Istimewa</h3><p>Racikan rempah turun temurun</p></div>
+      <div class="feature-item"><i class="fas fa-oil-can"></i><h3>Minyak Bersih</h3><p>Ganti setiap 2 jam & tak diulang</p></div>
+      <div class="feature-item"><i class="fas fa-motorcycle"></i><h3>Antar Cepat</h3><p>Sampai rumah masih kriuk</p></div>
+      <div class="feature-item"><i class="fas fa-hand-holding-heart"></i><h3>Harga UMKM</h3><p>Terjangkau & porsi ramah</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section id="testimonial" class="section">
+  <div class="container">
+    <h2 class="section-title">💬 Kata Pelanggan</h2>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Renyahnya tahan lama, tahu isinya melimpah. Jadi langganan tiap sore!"</p><h4>- Sarah, Jakarta</h4></div>
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Pisang goreng kriuk madu juara! Cocolan sausnya homemade bikin nagih."</p><h4>- Reza, Bandung</h4></div>
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Bersih, cepat, dan murah meriah. Rekomendasi buat ngemil sore."</p><h4>- Mawar, Surabaya</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- Order via WhatsApp -->
+<section id="order">
+  <div class="container order-section">
+    <div class="order-wrapper">
+      <div class="order-info">
+        <h2><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</h2>
+        <p>Klik tombol di samping untuk langsung chat kami. Tersedia promo bundling 5 pcs + es teh gratis!</p>
+      </div>
+      <a href="https://wa.me/6281234567890?text=Halo%20Kriuk.ID%2C%20saya%20mau%20pesan%20gorengan%20enak%20nih!" target="_blank" class="whatsapp-btn" style="color:white; text-decoration:none;"><i class="fab fa-whatsapp"></i> Order via WA</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+      <div><i class="fas fa-drumstick-bite"></i> <strong>Kriuk.ID</strong><br>Gorengan favorit seantero<br>📍 Jl. Kriuk Sedap No. 21, Yogyakarta</div>
+      <div><strong>Jam Operasional</strong><br>Senin - Minggu: 14.00 - 21.00 WIB</div>
+      <div><strong>Hubungi Kami</strong><br><i class="fab fa-whatsapp"></i> +62 812-3456-7890<br><i class="fas fa-instagram"></i> @kriukid_umkm</div>
+    </div>
+    <hr style="margin: 30px 0 20px; border-color:#3e2e1c;">
+    <div style="text-align: center; font-size: 0.8rem;">&copy; 2025 Kriuk.ID - Cita Rasa UMKM Mendunia</div>
+  </div>
+</footer>
+
+<!-- Floating WA -->
+<a href="https://wa.me/6281234567890?text=Halo%20Kriuk.ID%2C%20saya%20mau%20pesan%20gorengan" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Data menu (produk UMKM gorengan terbaik)
+  const menuItems = [
+    {
+      name: "Tahu Isi Super",
+      desc: "Tahu goreng berisi sayuran + ayam suwir, sambal kacang",
+      price: 5000,
+      imgLabel: "🧀 Tahu Isi",
+      popular: true,
+      bgColor: "#ffeedd"
+    },
+    {
+      name: "Pisang Goreng Madu",
+      desc: "Pisang kepok, lapisan kriuk, siraman madu & wijen",
+      price: 7000,
+      imgLabel: "🍌 Pisang Madu",
+      popular: true,
+      bgColor: "#fff3e0"
+    },
+    {
+      name: "Bakwan Sayur Renyah",
+      desc: "Campuran wortel, kol, tauge. Renyah maksimal",
+      price: 4000,
+      imgLabel: "🥕 Bakwan Sayur",
+      popular: false,
+      bgColor: "#faf0e0"
+    },
+    {
+      name: "Combro & Misro",
+      desc: "Combro pedas oncom, misro gula merah lumer",
+      price: 3500,
+      imgLabel: "🍘 Combro Misro",
+      popular: true,
+      bgColor: "#f6e5d2"
+    },
+    {
+      name: "Molen Pisang Coklat",
+      desc: "Pisang + coklat meleleh, tabur keju",
+      price: 8000,
+      imgLabel: "🍫 Molen Coklat",
+      popular: false,
+      bgColor: "#fae9d9"
+    },
+    {
+      name: "Tempe Mendoan",
+      desc: "Tempe tipis tepung gurih, sambal kecap",
+      price: 4000,
+      imgLabel: "🌿 Tempe Mendoan",
+      popular: false,
+      bgColor: "#fff0df"
+    }
+  ];
+
+  function renderMenu() {
+    const container = document.getElementById('menuContainer');
+    if (!container) return;
+    let html = '';
+    menuItems.forEach(item => {
+      const popularBadge = item.popular ? '<div class="badge-populer"><i class="fas fa-fire"></i> BEST SELLER</div>' : '';
+      html += `
+        <div class="menu-card">
+          <div class="card-img" style="background: ${item.bgColor}; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; font-weight: bold; color: #c25e1a;">
+            ${item.imgLabel}
+          </div>
+          <div class="card-info">
+            ${popularBadge}
+            <h3>${item.name}</h3>
+            <p style="color: #7f613f; font-size: 0.85rem; margin: 8px 0;">${item.desc}</p>
+            <div class="price">Rp ${item.price.toLocaleString('id-ID')} <span>/ pcs</span></div>
+            <button class="order-btn-card" data-name="${item.name}" data-price="${item.price}">Pesan Sekarang <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+
+    // tambah event listener ke semua tombol pesan di card
+    document.querySelectorAll('.order-btn-card').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const name = btn.getAttribute('data-name');
+        const price = btn.getAttribute('data-price');
+        const waMessage = `Halo Kak, saya mau pesan *${name}* (Rp ${parseInt(price).toLocaleString('id-ID')}). Apakah ready? 🍟`;
+        window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(waMessage)}`, '_blank');
+      });
+    });
+  }
+
+  // tombol navigasi dan smooth scroll
+  document.getElementById('heroOrderBtn')?.addEventListener('click', () => {
+    document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('menuExploreBtn')?.addEventListener('click', () => {
+    document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  // semua link navbar smooth
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // tombol order dari section order juga akan menggunakan link whatsapp sudah ada
+  renderMenu();
+
+  // animasi tambahan: konfirmasi mini jika klik pesan hero
+  const heroBtn = document.getElementById('heroOrderBtn');
+  if(heroBtn) {
+    heroBtn.addEventListener('click', () => {
+      // opsional: langsung ke order WA dengan promo
+      const promoMsg = "Halo Kak, saya tertarik dengan promo gorengan! Rekomendasikan menu terlaris dong 🍤";
+      window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(promoMsg)}`, '_blank');
+    });
+  }
+
+  // hover effect smooth on cards sudah ada di css
+  console.log("Website UMKM Gorengan Siap Berjualan!");
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gorengan Enak | UMKM Kriuk Sedap</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fef8e7;
+      color: #2c2418;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1e5cf;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d98e2b;
+      border-radius: 10px;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navbar */
+    .navbar {
+      background: rgba(255, 248, 235, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      border-bottom: 1px solid #ffdfb3;
+    }
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c45c1a, #f3a33d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo i {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #e07c2c;
+      margin-right: 6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #3e2c1c;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #e07c2c;
+    }
+    .btn-order-nav {
+      background: #e07c2c;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 40px;
+      box-shadow: 0 4px 8px rgba(224,124,44,0.2);
+    }
+    .btn-order-nav:hover {
+      background: #c25e1a;
+      transform: scale(0.97);
+    }
+
+    /* hero section */
+    .hero {
+      padding: 70px 0 50px;
+      background: linear-gradient(130deg, #fff3e0 0%, #ffe3c2 100%);
+      border-radius: 0 0 48px 48px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-text {
+      flex: 1.2;
+    }
+    .hero-text h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #2c1c0c;
+    }
+    .hero-text .highlight {
+      color: #e07c2c;
+      border-bottom: 3px solid #ffbe76;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #5c431f;
+      margin-bottom: 30px;
+      max-width: 90%;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #e07c2c;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 16px rgba(224,124,44,0.3);
+    }
+    .btn-primary:hover {
+      background: #c25e1a;
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e07c2c;
+      padding: 10px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #e07c2c;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #e07c2c20;
+    }
+    .hero-image {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      filter: drop-shadow(20px 20px 30px rgba(0,0,0,0.1));
+      border-radius: 60px;
+    }
+
+    /* menu section */
+    .section {
+      padding: 80px 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      color: #6b4c2a;
+      font-size: 1.1rem;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 24px 36px rgba(224,124,44,0.15);
+    }
+    .card-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+    }
+    .badge-populer {
+      background: #e07c2c;
+      color: white;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .card-info {
+      padding: 20px;
+    }
+    .card-info h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #e07c2c;
+      margin: 12px 0;
+    }
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #8b6946;
+    }
+    .order-btn-card {
+      background: #fcedd3;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: #c25e1a;
+      transition: 0.2s;
+    }
+    .order-btn-card:hover {
+      background: #e07c2c;
+      color: white;
+    }
+
+    /* keunggulan */
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .feature-item {
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+      background: white;
+      padding: 30px 20px;
+      border-radius: 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .feature-item i {
+      font-size: 3rem;
+      color: #e07c2c;
+      margin-bottom: 16px;
+    }
+
+    /* testimonial */
+    .testi-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .testi-card {
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      max-width: 340px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+    }
+    .rating {
+      color: #ffb347;
+      margin-bottom: 16px;
+    }
+    .testi-text {
+      font-style: italic;
+      margin: 16px 0;
+      color: #3a2a1a;
+    }
+
+    /* order section */
+    .order-section {
+      background: linear-gradient(120deg, #2c1c0c, #4a2e14);
+      border-radius: 48px;
+      color: white;
+      padding: 50px 40px;
+      margin: 40px 0;
+    }
+    .order-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .order-info h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      padding: 14px 36px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .whatsapp-btn:hover {
+      background: #128C7E;
+      transform: scale(1.02);
+    }
+
+    /* footer */
+    .footer {
+      background: #221a10;
+      color: #e7dbbc;
+      padding: 50px 0 30px;
+      border-radius: 40px 40px 0 0;
+      margin-top: 40px;
+    }
+    .footer a {
+      color: #f5bc70;
+      text-decoration: none;
+    }
+
+    /* floating wa */
+    .float-wa {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      z-index: 99;
+    }
+    .float-wa:hover {
+      transform: scale(1.1);
+      background: #128C7E;
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .nav-wrapper {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .order-section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-wrapper">
+    <div class="logo">
+      <i class="fas fa-drumstick-bite"></i> KRIUK.ID
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#testimonial">Ulasan</a></li>
+      <li><a href="#order" class="btn-order-nav">Pesan Sekarang</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Gurihnya <span class="highlight">Kriuk</span> <br> Setiap Gigitan</h1>
+      <p>Renyah di luar, lembut di dalam. Gorengan homemade berkualitas, minyak bersih, dan bumbu rempah pilihan. Dari warung ke hati kamu.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" id="heroOrderBtn"><i class="fas fa-shopping-bag"></i> Pesan Menu</button>
+        <button class="btn-outline" id="menuExploreBtn">Lihat Menu</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <!-- ilustrasi gorengan cantik (simbolis) -->
+      <img src="https://placehold.co/500x400/fbe9d2/c25e1a?text=🍤+GORENGAN+ENAK" alt="Gorengan Kriuk" style="border-radius: 48px; background: #fff0e0;">
+    </div>
+  </div>
+</section>
+
+<!-- Menu Unggulan -->
+<section id="menu" class="section">
+  <div class="container">
+    <h2 class="section-title">🍢 Menu Spesial <br> Paling Laris</h2>
+    <p class="section-desc">Setiap gorengan dibuat fresh setiap hari, tanpa pengawet. Dari tahu isi sampai pisang goreng madu.</p>
+    <div class="menu-grid" id="menuContainer">
+      <!-- menu akan di inject via js -->
+    </div>
+  </div>
+</section>
+
+<!-- Keunggulan -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">✨ Kenapa Kami Beda?</h2>
+    <div class="feature-grid">
+      <div class="feature-item"><i class="fas fa-pepper-hot"></i><h3>Bumbu Istimewa</h3><p>Racikan rempah turun temurun</p></div>
+      <div class="feature-item"><i class="fas fa-oil-can"></i><h3>Minyak Bersih</h3><p>Ganti setiap 2 jam & tak diulang</p></div>
+      <div class="feature-item"><i class="fas fa-motorcycle"></i><h3>Antar Cepat</h3><p>Sampai rumah masih kriuk</p></div>
+      <div class="feature-item"><i class="fas fa-hand-holding-heart"></i><h3>Harga UMKM</h3><p>Terjangkau & porsi ramah</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<section id="testimonial" class="section">
+  <div class="container">
+    <h2 class="section-title">💬 Kata Pelanggan</h2>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Renyahnya tahan lama, tahu isinya melimpah. Jadi langganan tiap sore!"</p><h4>- Sarah, Jakarta</h4></div>
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Pisang goreng kriuk madu juara! Cocolan sausnya homemade bikin nagih."</p><h4>- Reza, Bandung</h4></div>
+      <div class="testi-card"><div class="rating">★★★★★</div><p class="testi-text">"Bersih, cepat, dan murah meriah. Rekomendasi buat ngemil sore."</p><h4>- Mawar, Surabaya</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- Order via WhatsApp -->
+<section id="order">
+  <div class="container order-section">
+    <div class="order-wrapper">
+      <div class="order-info">
+        <h2><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</h2>
+        <p>Klik tombol di samping untuk langsung chat kami. Tersedia promo bundling 5 pcs + es teh gratis!</p>
+      </div>
+      <a href="https://wa.me/6281234567890?text=Halo%20Kriuk.ID%2C%20saya%20mau%20pesan%20gorengan%20enak%20nih!" target="_blank" class="whatsapp-btn" style="color:white; text-decoration:none;"><i class="fab fa-whatsapp"></i> Order via WA</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+      <div><i class="fas fa-drumstick-bite"></i> <strong>Kriuk.ID</strong><br>Gorengan favorit seantero<br>📍 Jl. Kriuk Sedap No. 21, Yogyakarta</div>
+      <div><strong>Jam Operasional</strong><br>Senin - Minggu: 14.00 - 21.00 WIB</div>
+      <div><strong>Hubungi Kami</strong><br><i class="fab fa-whatsapp"></i> +62 812-3456-7890<br><i class="fas fa-instagram"></i> @kriukid_umkm</div>
+    </div>
+    <hr style="margin: 30px 0 20px; border-color:#3e2e1c;">
+    <div style="text-align: center; font-size: 0.8rem;">&copy; 2025 Kriuk.ID - Cita Rasa UMKM Mendunia</div>
+  </div>
+</footer>
+
+<!-- Floating WA -->
+<a href="https://wa.me/6281234567890?text=Halo%20Kriuk.ID%2C%20saya%20mau%20pesan%20gorengan" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Data menu (produk UMKM gorengan terbaik)
+  const menuItems = [
+    {
+      name: "Tahu Isi Super",
+      desc: "Tahu goreng berisi sayuran + ayam suwir, sambal kacang",
+      price: 5000,
+      imgLabel: "🧀 Tahu Isi",
+      popular: true,
+      bgColor: "#ffeedd"
+    },
+    {
+      name: "Pisang Goreng Madu",
+      desc: "Pisang kepok, lapisan kriuk, siraman madu & wijen",
+      price: 7000,
+      imgLabel: "🍌 Pisang Madu",
+      popular: true,
+      bgColor: "#fff3e0"
+    },
+    {
+      name: "Bakwan Sayur Renyah",
+      desc: "Campuran wortel, kol, tauge. Renyah maksimal",
+      price: 4000,
+      imgLabel: "🥕 Bakwan Sayur",
+      popular: false,
+      bgColor: "#faf0e0"
+    },
+    {
+      name: "Combro & Misro",
+      desc: "Combro pedas oncom, misro gula merah lumer",
+      price: 3500,
+      imgLabel: "🍘 Combro Misro",
+      popular: true,
+      bgColor: "#f6e5d2"
+    },
+    {
+      name: "Molen Pisang Coklat",
+      desc: "Pisang + coklat meleleh, tabur keju",
+      price: 8000,
+      imgLabel: "🍫 Molen Coklat",
+      popular: false,
+      bgColor: "#fae9d9"
+    },
+    {
+      name: "Tempe Mendoan",
+      desc: "Tempe tipis tepung gurih, sambal kecap",
+      price: 4000,
+      imgLabel: "🌿 Tempe Mendoan",
+      popular: false,
+      bgColor: "#fff0df"
+    }
+  ];
+
+  function renderMenu() {
+    const container = document.getElementById('menuContainer');
+    if (!container) return;
+    let html = '';
+    menuItems.forEach(item => {
+      const popularBadge = item.popular ? '<div class="badge-populer"><i class="fas fa-fire"></i> BEST SELLER</div>' : '';
+      html += `
+        <div class="menu-card">
+          <div class="card-img" style="background: ${item.bgColor}; display: flex; align-items: center; justify-content: center; font-size: 3.8rem; font-weight: bold; color: #c25e1a;">
+            ${item.imgLabel}
+          </div>
+          <div class="card-info">
+            ${popularBadge}
+            <h3>${item.name}</h3>
+            <p style="color: #7f613f; font-size: 0.85rem; margin: 8px 0;">${item.desc}</p>
+            <div class="price">Rp ${item.price.toLocaleString('id-ID')} <span>/ pcs</span></div>
+            <button class="order-btn-card" data-name="${item.name}" data-price="${item.price}">Pesan Sekarang <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+
+    // tambah event listener ke semua tombol pesan di card
+    document.querySelectorAll('.order-btn-card').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const name = btn.getAttribute('data-name');
+        const price = btn.getAttribute('data-price');
+        const waMessage = `Halo Kak, saya mau pesan *${name}* (Rp ${parseInt(price).toLocaleString('id-ID')}). Apakah ready? 🍟`;
+        window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(waMessage)}`, '_blank');
+      });
+    });
+  }
+
+  // tombol navigasi dan smooth scroll
+  document.getElementById('heroOrderBtn')?.addEventListener('click', () => {
+    document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('menuExploreBtn')?.addEventListener('click', () => {
+    document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+  });
+  // semua link navbar smooth
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const targetId = href.substring(1);
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // tombol order dari section order juga akan menggunakan link whatsapp sudah ada
+  renderMenu();
+
+  // animasi tambahan: konfirmasi mini jika klik pesan hero
+  const heroBtn = document.getElementById('heroOrderBtn');
+  if(heroBtn) {
+    heroBtn.addEventListener('click', () => {
+      // opsional: langsung ke order WA dengan promo
+      const promoMsg = "Halo Kak, saya tertarik dengan promo gorengan! Rekomendasikan menu terlaris dong 🍤";
+      window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(promoMsg)}`, '_blank');
+    });
+  }
+
+  // hover effect smooth on cards sudah ada di css
+  console.log("Website UMKM Gorengan Siap Berjualan!");
+</script>
 </body>
 </html>
