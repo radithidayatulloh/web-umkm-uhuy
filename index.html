@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gorengan Radit - Kriuk & Nikmat Abis!</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS utama -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER & NAVIGASI -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h1>Gorengan<span>Radit</span></h1>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="#menu" class="nav-link">Menu Spesial</a></li>
+                    <li><a href="#about" class="nav-link">Cerita Kami</a></li>
+                    <li><a href="#contact" class="nav-link">Hubungi</a></li>
+                </ul>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="menu-toggle" id="mobileMenu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="container hero-container">
+            <div class="hero-text">
+                <div class="badge-wrapper">
+                    <span class="badge"><i class="fas fa-crown"></i> Kriuk Juara</span>
+                </div>
+                <h2>Gorengan <span class="highlight">Radit</span> <br>Renyahnya <span class="highlight">Maksimal</span></h2>
+                <p>Resep turun temurun dengan minyak berkualitas, adonan super renyah, dan bumbu istimewa. Gorengan homemade yang bikin nagih setiap saat! Siap antar panas-panas.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">Pesan Sekarang <i class="fas fa-arrow-right"></i></a>
+                    <a href="#about" class="btn btn-outline">Lihat Kisah Radit <i class="fas fa-heart"></i></a>
+                </div>
+                <div class="trust-badge">
+                    <span><i class="fas fa-star"></i> 4.9 (1.2k+ ulasan)</span>
+                    <span><i class="fas fa-motorcycle"></i> Gratis ongkir</span>
+                    <span><i class="fas fa-clock"></i> Fresh setiap hari</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1"><i class="fas fa-drumstick-bite"></i> Tahu Isi</div>
+                <div class="floating-card card-2"><i class="fas fa-pepper-hot"></i> Bakwan</div>
+                <img src="https://placehold.co/600x550/FFF1E0/FF8A4C?text=Radit's+Gorengan+Spesial&font=montserrat" alt="Gorengan Radit Spesial">
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU PRODUK -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="subtitle">RADIT'S FAVORITE</span>
+                <h2>Menu <span class="gradient-text">Legendaris</span></h2>
+                <p>Pilihan gorengan favorit sejuta umat, dijamin fresh & kriuk!</p>
+            </div>
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- TENTANG RADIT -->
+    <section id="about" class="about">
+        <div class="container about-container">
+            <div class="about-img">
+                <div class="img-wrapper">
+                    <img src="https://placehold.co/550x550/FDEBD0/E67E22?text=Radit+Sang+Koki+Muda&font=poppins" alt="Radit Pembuat Gorengan">
+                </div>
+                <div class="experience-badge">Sejak 2018</div>
+            </div>
+            <div class="about-text">
+                <span class="subtitle">TENTANG KAMI</span>
+                <h3>Kenapa <span class="gradient-text">Gorengan Radit</span> Berbeda?</h3>
+                <h4><i class="fas fa-hand-peace"></i> Kriuk Bukan Kaleng-Kaleng</h4>
+                <p>Radit memulai usaha dari dapur kecil dengan semangat membawa kebahagiaan lewat gorengan. Setiap adonan diracik dengan cinta, menggunakan minyak goreng baru setiap batch, plus rempah asli pilihan. Hasilnya: gorengan yang renyah di luar, lembut di dalam, dan nggak bikin enek.</p>
+                <div class="feature-grid">
+                    <div class="feature-item"><i class="fas fa-seedling"></i> Bahan Alami</div>
+                    <div class="feature-item"><i class="fas fa-oil-can"></i> Minyak Bersih</div>
+                    <div class="feature-item"><i class="fas fa-stopwatch"></i> Masak Pesanan</div>
+                    <div class="feature-item"><i class="fas fa-hand-sparkles"></i> Higienis</div>
+                </div>
+                <div class="signature">
+                    <p>- Radit, Owner & Koki</p>
+                    <i class="fas fa-signature"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="contact" class="contact">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <div class="info-card">
+                    <i class="fas fa-store"></i>
+                    <h3>Warung <span>Radit</span></h3>
+                    <p>Senin - Sabtu : 09.00 - 21.00<br>Minggu : 10.00 - 18.00</p>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-phone-alt"></i> +62 877 1234 5678</li>
+                        <li><i class="fab fa-whatsapp"></i> +62 877 1234 5678 (Order WA)</li>
+                        <li><i class="fas fa-map-pin"></i> Jl. Kriuk Raya No. 21, Jakarta Selatan</li>
+                        <li><i class="fas fa-globe"></i> @gorenganradit</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <div class="form-card">
+                    <h4><i class="fas fa-envelope-open-text"></i> Kirim Pesan ke Radit</h4>
+                    <form id="contactForm">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="Nama Kamu" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="Email / No. HP" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-comment-dots"></i>
+                            <textarea rows="4" placeholder="Pesan / Peminatan menu..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Kirim ke Radit <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-drumstick-bite"></i> Gorengan Radit
+                    <span>Kriuk Berkualitas</span>
+                </div>
+                <p>&copy; 2025 Gorengan Radit - UMKM Bikin Happy. <i class="fas fa-heart" style="color:#ff6b6b;"></i> Rasa kriuk nomor satu!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL KERANJANG -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-bag"></i> Keranjang Belanjaku</h3>
+                <button class="close-cart" id="closeCartBtn">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart-state">
+                    <i class="fas fa-cart-shopping"></i>
+                    <p>Keranjang masih kosong,<br>yuk pilih gorengan favorit Radit!</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total Belanja</span>
+                    <span id="cartTotalPrice">Rp 0</span>
+                </div>
+                <button class="btn btn-primary checkout-btn" id="checkoutBtn">Checkout Sekarang</button>
+                <small class="info-delivery"><i class="fas fa-motorcycle"></i> Gratis ongkir min belanja 25k</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
